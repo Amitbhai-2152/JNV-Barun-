@@ -1,0 +1,50 @@
+// Hamburger menu toggle
+const hamburger = document.querySelector('.hamburger');
+const navMenu = document.querySelector('.nav-menu');
+
+if (hamburger && navMenu) {
+    hamburger.addEventListener('click', () => {
+        navMenu.classList.toggle('active');
+        hamburger.classList.toggle('active');
+    });
+}
+
+// Smooth scrolling for in-page links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const sectionId = this.getAttribute('href');
+        const target = document.querySelector(sectionId);
+        if (target) {
+            target.scrollIntoView({ behavior: 'smooth' });
+            if (navMenu) {
+                navMenu.classList.remove('active');
+                if (hamburger) hamburger.classList.remove('active');
+            }
+        }
+    });
+});
+
+// Dropdown functionality for Hindi books
+function showHindiBook() {
+    const select = document.getElementById('hindi-book-select');
+    const bookContents = document.querySelectorAll('.book-content');
+
+    if (select && bookContents) {
+        bookContents.forEach(content => {
+            content.classList.remove('active');
+            if (content.id === select.value) {
+                content.classList.add('active');
+            }
+        });
+    }
+}
+
+// Initialize dropdown on page load
+document.addEventListener('DOMContentLoaded', () => {
+    const select = document.getElementById('hindi-book-select');
+    if (select) {
+        showHindiBook();
+        select.addEventListener('change', showHindiBook);
+    }
+});

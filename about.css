@@ -1,0 +1,124 @@
+/* Google Font */
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: #f4f7fb;
+  color: #333;
+  line-height: 1.6;
+  transition: background 0.5s, color 0.5s;
+}
+
+/* Header */
+header {
+  background: linear-gradient(135deg, #4facfe, #00f2fe);
+  color: white;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  position: relative;
+}
+
+.logo-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.logo {
+  width: 80px;
+  height: 80px;
+  margin-bottom: 10px;
+}
+
+header h1 {
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+/* Theme Toggle Button */
+#themeToggle {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: white;
+  color: #4facfe;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+#themeToggle:hover {
+  background: #4facfe;
+  color: white;
+}
+
+/* Sections */
+main {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+section {
+  background: white;
+  margin-bottom: 25px;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease, background 0.5s, color 0.5s;
+}
+
+section:hover {
+  transform: translateY(-4px);
+}
+
+h2 {
+  color: #4facfe;
+  margin-bottom: 15px;
+}
+
+.name {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #333;
+}
+
+/* Footer */
+footer {
+  background: #222;
+  color: #fff;
+  text-align: center;
+  padding: 15px;
+  margin-top: 30px;
+  font-size: 0.9rem;
+  transition: background 0.5s, color 0.5s;
+}
+
+/* Dark Theme */
+body.dark {
+  background: #121212;
+  color: #f1f1f1;
+}
+
+body.dark header {
+  background: linear-gradient(135deg, #141e30, #243b55);
+}
+
+body.dark #themeToggle {
+  background: #243b55;
+  color: white;
+}
+
+body.dark section {
+  background: #1e1e1e;
+  color: #f1f1f1;
+  box-shadow: 0 3px 8px rgba(255,255,255,0.05);
+}
+
+body.dark footer {
+  background: #000;
+  color: #aaa;
+}

@@ -1,0 +1,256 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Noto Sans Devanagari', 'Orbitron', sans-serif;
+    background: linear-gradient(135deg, #0d0d0d, #1a1a2e);
+    color: #e0e0e0;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+header {
+    background: #1a1a2e;
+    padding: 1rem 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 2px solid #ff00ff;
+    box-shadow: 0 0 10px #ff00ff;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.logo {
+    width: 50px;
+    height: 50px;
+}
+
+.nav-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.8rem;
+    color: #00ffcc;
+    text-shadow: 0 0 10px #00ffcc;
+}
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    gap: 5px;
+}
+
+.hamburger span {
+    width: 30px;
+    height: 3px;
+    background: #ff00ff;
+    transition: all 0.3s;
+}
+
+.nav-menu {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+}
+
+.nav-menu li a {
+    color: #e0e0e0;
+    text-decoration: none;
+    font-size: 1.1rem;
+    transition: color 0.3s;
+}
+
+.nav-menu li a:hover {
+    color: #ff00ff;
+    text-shadow: 0 0 5px #ff00ff;
+}
+
+#home {
+    text-align: center;
+    padding: 5rem 2rem;
+    background: linear-gradient(to bottom, rgba(255, 0, 255, 0.3), transparent);
+    animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+    0% { box-shadow: 0 0 20px rgba(0, 255, 204, 0.5); }
+    100% { box-shadow: 0 0 30px rgba(255, 0, 255, 0.5); }
+}
+
+#home h1 {
+    font-size: 3rem;
+    color: #00ffcc;
+    text-shadow: 0 0 15px #00ffcc;
+    margin-bottom: 1rem;
+}
+
+#home p {
+    font-size: 1.3rem;
+    color: #e0e0e0;
+    margin-bottom: 2rem;
+}
+
+section {
+    padding: 3rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+h2 {
+    font-size: 2.2rem;
+    color: #ff00ff;
+    text-shadow: 0 0 10px #ff00ff;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+h3 {
+    font-size: 1.8rem;
+    color: #00ffcc;
+    text-shadow: 0 0 10px #00ffcc;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.resource-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.resource-card {
+    background: #2a2a4e;
+    padding: 1.5rem;
+    border-radius: 8px;
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: 1px solid #ff00ff;
+}
+
+.resource-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 15px #ff00ff;
+}
+
+.resource-card h4 {
+    font-size: 1.2rem;
+    color: #e0e0e0;
+    margin-bottom: 1rem;
+    line-height: 1.4;
+}
+
+.resource-card h4 i {
+    margin-right: 0.5rem;
+}
+
+.btn {
+    display: inline-block;
+    padding: 0.8rem 1.5rem;
+    background: #ff00ff;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    transition: background 0.3s, box-shadow 0.3s;
+}
+
+.btn:hover {
+    background: #cc00cc;
+    box-shadow: 0 0 10px #ff00ff;
+}
+
+.dropdown-container {
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+#socialscience-book-select {
+    background: #2a2a4e;
+    color: #e0e0e0;
+    border: 2px solid #00ffcc;
+    padding: 0.5rem;
+    font-family: 'Noto Sans Devanagari', 'Orbitron', sans-serif;
+    font-size: 1rem;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    width: 100%;
+    max-width: 300px;
+}
+
+#socialscience-book-select:hover, #socialscience-book-select:focus {
+    border-color: #ff00ff;
+    box-shadow: 0 0 10px #ff00ff;
+    outline: none;
+}
+
+.book-content {
+    display: none;
+}
+
+.book-content.active {
+    display: block;
+}
+
+footer {
+    text-align: center;
+    padding: 2rem;
+    background: #1a1a2e;
+    border-top: 2px solid #00ffcc;
+    margin-top: 2rem;
+}
+
+footer p {
+    color: #e0e0e0;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .hamburger {
+        display: flex;
+    }
+
+    .nav-menu {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 70px;
+        right: 2rem;
+        background: #1a1a2e;
+        padding: 1rem;
+        border: 1px solid #ff00ff;
+        border-radius: 5px;
+        box-shadow: 0 0 10px #ff00ff;
+    }
+
+    .nav-menu.active {
+        display: flex;
+    }
+
+    .nav-menu li {
+        margin: 0.5rem 0;
+    }
+
+    #home h1 {
+        font-size: 2rem;
+    }
+
+    .resource-grid {
+        grid-template-columns: 1fr;
+    }
+}
